@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lantern Keeper's Attic — a point-and-click adventure</title>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<main id="stage" aria-label="The Lantern Keeper's Attic, a point-and-click adventure game">
+  <canvas id="scene" width="1280" height="800" aria-label="A painted attic room: a desk, a painting, a round window, and Aunt Wren in her armchair"></canvas>
+  <div id="hotspots"></div>
+  <div id="cursor-label" hidden></div>
+  <section id="dialogue" aria-live="polite">
+    <div id="speaker">Pip</div>
+    <p id="line">Grandmother Wren's attic smells of lamp oil and old paper. Somewhere up here is the lighthouse lens — and the music box that holds the way to it.</p>
+    <button id="next-line" type="button">Continue ▸</button>
+  </section>
+  <section id="verbs" aria-label="Actions">
+    <button type="button" data-verb="look" class="verb" aria-pressed="false">Look</button>
+    <button type="button" data-verb="take" class="verb" aria-pressed="false">Take</button>
+    <button type="button" data-verb="use" class="verb" aria-pressed="true">Use</button>
+    <button type="button" data-verb="talk" class="verb" aria-pressed="false">Talk</button>
+    <span id="verb-hint">Keys 1–4 pick an action · Tab moves between things · Enter uses it</span>
+  </section>
+  <section id="inventory" aria-label="Inventory">
+    <span id="inventory-title">Satchel</span>
+    <div id="slots"></div>
+  </section>
+  <div id="ending" hidden>
+    <div id="ending-card">
+      <h2>The light returns</h2>
+      <p id="ending-text"></p>
+      <button id="play-again" type="button">Play again</button>
+    </div>
+  </div>
+</main>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

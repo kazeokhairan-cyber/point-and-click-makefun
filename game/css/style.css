@@ -1,0 +1,169 @@
+/* The Lantern Keeper's Attic — layout and paint for the stage, dialogue, verbs and satchel. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #14100c; }
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #f3e6c8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+#stage {
+  position: relative;
+  width: min(100vw, 160vh);
+  aspect-ratio: 1280 / 800;
+  background: #241a10;
+  box-shadow: 0 0 60px #000;
+  overflow: hidden;
+}
+#scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#hotspots { position: absolute; inset: 0; }
+.hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: transparent;
+  border: 2px dashed transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  padding: 0;
+}
+.hotspot:hover, .hotspot:focus-visible { border-color: rgba(255, 214, 120, 0.9); outline: none; }
+.hotspot .tag {
+  position: absolute;
+  left: 50%;
+  top: -8px;
+  transform: translate(-50%, -100%);
+  white-space: nowrap;
+  background: rgba(20, 14, 6, 0.92);
+  color: #ffd678;
+  border: 1px solid #8a6a2f;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 13px;
+  font-family: Georgia, serif;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.hotspot:hover .tag, .hotspot:focus-visible .tag, .hotspot.show-tag .tag { opacity: 1; }
+#cursor-label {
+  position: absolute;
+  pointer-events: none;
+  background: rgba(20, 14, 6, 0.92);
+  color: #ffe9ad;
+  border: 1px solid #8a6a2f;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 13px;
+  font-style: italic;
+  z-index: 5;
+}
+#dialogue {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 126px;
+  min-height: 74px;
+  background: linear-gradient(rgba(24, 17, 8, 0.94), rgba(24, 17, 8, 0.88));
+  border: 1px solid #8a6a2f;
+  border-radius: 8px;
+  padding: 10px 16px 12px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+}
+#speaker { color: #ffd678; font-weight: bold; font-size: 14px; letter-spacing: 0.04em; }
+#line { margin: 4px 0 0; font-size: 17px; line-height: 1.45; }
+#next-line {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  background: none;
+  border: none;
+  color: #ffd678;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+#verbs {
+  position: absolute;
+  left: 4%;
+  bottom: 70px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.verb {
+  background: #2c2113;
+  color: #f3e6c8;
+  border: 1px solid #8a6a2f;
+  border-radius: 20px;
+  padding: 6px 16px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.verb[aria-pressed="true"] { background: #8a6a2f; color: #fff6dd; }
+.verb:hover { border-color: #ffd678; }
+#verb-hint { font-size: 12px; color: #b9a67e; font-style: italic; margin-left: 6px; }
+#inventory {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 12px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(20, 14, 6, 0.85);
+  border: 1px solid #6b5222;
+  border-radius: 8px;
+  padding: 0 12px;
+}
+#inventory-title { color: #c9ab63; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
+#slots { display: flex; gap: 8px; }
+.slot {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #6b5222;
+  border-radius: 6px;
+  background: #241a10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+.slot.selected { border-color: #ffd678; box-shadow: 0 0 0 2px rgba(255, 214, 120, 0.5); }
+.slot svg { width: 30px; height: 30px; }
+.slot .empty { color: #5d4c2c; font-size: 18px; }
+#ending {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 7, 3, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+#ending[hidden] { display: none; }
+#ending-card {
+  max-width: 520px;
+  text-align: center;
+  background: #241a10;
+  border: 2px solid #c9ab63;
+  border-radius: 12px;
+  padding: 28px 34px;
+}
+#ending-card h2 { color: #ffd678; margin: 0 0 10px; font-size: 28px; }
+#ending-card p { font-size: 17px; line-height: 1.55; margin: 0 0 18px; }
+#play-again {
+  background: #8a6a2f;
+  color: #fff6dd;
+  border: none;
+  border-radius: 20px;
+  padding: 9px 22px;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
